@@ -682,7 +682,7 @@ test("Kern beim Start: Wischen zieht keine Seitenleiste auf, bis alle Skripte la
   assert.ok(kern.indexOf("this.wischenBeimStart();") < kern.indexOf("onLayoutReady(() => this.starten())"), "vor dem Layout angemeldet");
   // Vor dem ersten Laden legt starten nur Ereignisse an; gestartet folgt direkt auf das Laden
   const start = kern.slice(kern.indexOf("async starten() {"));
-  assert.match(start, /^async starten\(\) \{[\s\S]*?try \{ await this\.skripteLaden\(true\); \} finally \{ geladen\(\); \}\s+this\.gestartet = true;/,
+  assert.match(start, /^async starten\(\) \{[\s\S]*?try \{ await this\.skripteLaden\(true\); \} finally \{ geladen\(\);(?: this\.startFertig\(\);)? \}\s+this\.gestartet = true;/,
     "erst nach allen Skripten (seitenleiste.js hat seine Hülle dann gelegt)");
   assert.ok(start.indexOf("this.gestartet") > start.indexOf("await this.skripteLaden(true)"), "nicht schon vorher");
 });

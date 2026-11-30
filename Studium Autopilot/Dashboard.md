@@ -16,6 +16,9 @@ cssclasses:
 ```eba-update-hinweis
 ```
 
+```eba-zur-app
+```
+
 ```eba-seit-besuch
 ```
 

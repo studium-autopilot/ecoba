@@ -7650,3 +7650,22 @@ body.is-phone .markdown-preview-view.eba-s-kursseite table:has(th:nth-child(4)) 
   color: var(--eba-muted);
 }
 /* ---------- Ende Abschnitt 72 ---------- */
+
+/* ---------- 73. Zur App wechseln (zur-app.js, ```eba-zur-app``` oben auf dem Dashboard; seit 0.8.6) ----------
+   Zeile wie der Update-Hinweis (Abschnitt 46, .eba-uh), mit einem zweiten Satz unter dem fetten. Ausgeblendet (.eba-za-aus) nimmt
+   der Block keinen Platz ein, auch nicht die Hülle (wie in Abschnitt 46). Das Fenster nutzt .eba-modal. Nur --eba-*-Variablen. */
+.block-language-eba-zur-app.eba-za-aus,
+.markdown-source-view.is-live-preview .cm-embed-block:has(> .block-language-eba-zur-app.eba-za-aus) { display: none !important; }
+.el-pre:has(> .block-language-eba-zur-app.eba-za-aus) { display: block; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; visibility: hidden; }
+.block-language-eba-zur-app { margin: 0; }
+.markdown-source-view.is-live-preview .cm-embed-block:has(> .block-language-eba-zur-app) { padding: 0; }
+.eba-za .eba-uh-symbol .svg-icon { width: 14px; height: 14px; }
+.eba-za .eba-za-text { flex-direction: column; align-items: flex-start; gap: 1px; }
+.eba-za .eba-za-text b { white-space: normal; }
+.eba-za .eba-za-text span { color: var(--eba-muted); font-size: 12.5px; }
+/* Bis zu vier Knöpfe (auf iPhone und iPad dazu „Angaben übernehmen“): umbrechen statt über den Rand; auf dem Telefon der
+   App-Store-Knopf in eigener Zeile, die übrigen teilen sich die nächste. */
+.eba-za .eba-uh-knoepfe { flex-wrap: wrap; justify-content: flex-end; }
+body.is-phone .eba-za .eba-uh-knoepfe { justify-content: flex-start; }
+body.is-phone .eba-za .eba-uh-knopf.cta { flex: 1 0 100%; white-space: nowrap; }
+/* ---------- Ende Abschnitt 73 ---------- */

@@ -26,6 +26,10 @@ Die Werte sind URL-kodiert. Ein `+` bleibt `+`; Leerzeichen als `%20` schreiben.
   Aktionen (`aktionen` der Erweiterungen, nur eigene Namen); Befehle des Kerns, die keine Aktion sind (etwa „Erweiterungen neu
   laden“), erreicht er nie. Test: `tests/aktionen-extern.test.js`. So halten es die Aktionen des Updates: Von außen installiert
   **Neue Version installieren** nichts und **Neu laden** lädt nichts ([„Update“](update.md), „Von außen“).
+- **Obsidian erst gestartet** (seit 0.8.6): Öffnet ein Link Obsidian erst (auf iPhone und iPad ruft etwa die App Studium
+  Autopilot `angaben-zur-app`), kommt er, bevor die Skripte geladen sind. Der Handler wartet dann auf das erste Laden
+  (`startBereit`, erfüllt im `finally` von `skripteLaden(true)`), höchstens `START_FRIST` (60 s), und führt die Aktion erst danach
+  aus; sonst sagte er „Dieser Knopf geht gerade nicht“. Test: `tests/aktionen-extern.test.js`.
 - **Zielnotiz:** Statische Knöpfe in Notizen tragen keine Pfade. Ein Post-Processor schreibt beim Rendern
   `data-sa-quelle=<Pfad der Notiz>` an jeden Knopf, auch in Einbettungen und Hover-Vorschauen. Fehlt das Attribut, nimmt der Kern
   die Notiz des Tabs, in dem der Link steht, und sonst die aktive Notiz. Wo ein Ziel nötig ist, steht ein stabiler Schlüssel im
@@ -55,6 +59,8 @@ Die Werte sind URL-kodiert. Ein `+` bleibt `+`; Leerzeichen als `%20` schreiben.
 | `einrichtung` | `ab` (optional, `2` = ab Studienbeginn, vorausgefüllt) | Einrichtung öffnen (Zeile „Einrichtung“ in den Einstellungen: „Starten“, „Fortsetzen“, „Fertig“ startet sie erneut) | Einrichtung starten |
 | `alma-link` | – | Alma-Link neu eingeben | Alma-Link ändern |
 | `suchen` | `q` | Obsidian-Suche öffnen | – |
+| `zur-app` | – | Fenster „Wechsle jetzt zur App“ (`zur-app.js`, seit 0.8.6) | Zur App wechseln |
+| `angaben-zur-app` | – | von der App gerufen (**Von Obsidian umsteigen** in ihrer Einrichtung): öffnet sofort die App wieder mit Studiengang, Studienbeginn, Variante, Vorname und Zielnote (`zur-app.js`, seit 0.8.6; [„Zur App wechseln“](bedien-bausteine.md)) | – |
 | `zeigen` | `notiz` | Notiz öffnen (Stundenplan-Raster in Bases) | – |
 | `seitenlink` | – | `[[Folien.pdf#page=N\|S. N]]` einfügen (Editor); die PDF der ersten Folien im Kopf der Notiz (`ctx.modell.folien`) | Seitenlink auf die Folien einfügen |
 | `zentral-aktualisieren` | – | Zentrale Daten jetzt abrufen (mit Hinweis zum Ergebnis) | Zentrale Daten aktualisieren |

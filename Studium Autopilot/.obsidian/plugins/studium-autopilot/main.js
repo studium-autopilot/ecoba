@@ -385,6 +385,7 @@ const RELEASES = "https://github.com/studium-autopilot/ecoba/releases";
 const RELEASE_ROH = "https://raw.githubusercontent.com/studium-autopilot/ecoba/";
 const SICHERUNG = ".trash/Studium Autopilot Sicherung "; // wie update.js
 const SIG_FRIST = 10000; // ms höchstens für einen Abruf aus dem Release von selbst (ohne Netz: sofort)
+const START_FRIST = 60000; // ms höchstens wartet ein Link von außen auf das erste Laden der Skripte
 const REPARIEREN_FRIST = 30000; // ms höchstens für einen Abruf aus dem Release nach einem Tipp auf Reparieren
 const ABLEHNUNG_START = 5000; // ms nach dem Start bis zum Hinweis auf gesperrte Skripte
 const ABLEHNUNG_SYNC = 60000; // ms Ruhe nach einem gesperrten Hot-Reload (Liste und Signatur kommen vielleicht noch über den Sync)
@@ -544,6 +545,7 @@ module.exports = class StudiumAutopilot extends Plugin {
     this.erweiterungen = {}; // Name → Rückgabe der Fabrik (registrieren, start, aktionen …)
     this.aktionen = {};      // Aktionsname → { titel, ausfuehren, ordner, editor, skript }
     this.laufend = new Set(); // gerade laufende Aktionen (Doppelklick-Schutz)
+    this.startBereit = new Promise((r) => { this.startFertig = r; }); // erfüllt nach dem ersten Laden der Skripte (Links von außen)
     this.testAntworten = [];  // Nur für Tests: vorbereitete Antworten für Eingabe/Auswahl (siehe docs/architektur/testeinstiege.md)
     this.testProtokoll = [];
     this.stillBis = 0;        // bis zu diesem Zeitpunkt (ms) keine Hinweise beim Hot-Reload (update.js während eines Updates, hinweisSammeln)
@@ -586,9 +588,13 @@ module.exports = class StudiumAutopilot extends Plugin {
     });
     // Ein gemeinsames Array für Editor-Erweiterungen (ctx.editor); Obsidian liest es bei updateOptions() neu
     this.registerEditorExtension(this.editorErw);
-    // Link von außen (Browser, andere App, obsidian://-Adresse): extern = true, Aktionen sehen es als c.extern
+    // Link von außen (Browser, andere App, obsidian://-Adresse): extern = true, Aktionen sehen es als c.extern. Öffnet der Link
+    // Obsidian erst (iPhone, iPad: eine andere App ruft), sind die Skripte noch nicht geladen: bis zum ersten Laden warten, höchstens
+    // START_FRIST, sonst kennt der Kern die Aktion noch nicht („Dieser Knopf geht gerade nicht“).
     this.registerObsidianProtocolHandler(PROTOKOLL, (p) => {
-      this.aktionAusfuehren(p.aktion, p, { quelle: this.app.workspace.getActiveFile(), extern: true });
+      const los = () => { if (!this.entladen) this.aktionAusfuehren(p.aktion, p, { quelle: this.app.workspace.getActiveFile(), extern: true }); };
+      if (this.gestartet) { los(); return; }
+      Promise.race([this.startBereit, new Promise((r) => setTimeout(r, START_FRIST))]).then(los);
     });
 
     this.addCommand({ id: "neue-notiz", name: "Neue Notiz aus Vorlage …", callback: () => this.neueNotizWaehlen() });
@@ -891,7 +897,7 @@ module.exports = class StudiumAutopilot extends Plugin {
       online = true;
       return this.skripteNachpruefen();
     }));
-    try { await this.skripteLaden(true); } finally { geladen(); }
+    try { await this.skripteLaden(true); } finally { geladen(); this.startFertig(); }
     this.gestartet = true; // wischenBeimStart: ab jetzt entscheidet seitenleiste.js
     if (this.entladen) return;
     // Ordner-Automatik: erst nach dem Start anmelden (beim Einlesen des Vaults meldet Obsidian jede Datei als „create“)

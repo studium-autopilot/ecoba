@@ -493,6 +493,45 @@ Settings have moved here arrow“). Je Schritt liegt ein Ring um den echten Knop
 - Stil: `eba-core.css` Abschnitt 71 (Baustein in [design.md](../design.md), „Rundgang“). `abmelden` nimmt Fläche, Ring und
   Blase weg, ohne sie als gesehen zu merken; Hörer und Zeiten laufen über `ctx.dom`, `ctx.zeit`, `ctx.intervall`.
 
+### Zur App wechseln (`zur-app.js`, seit 0.8.6)
+
+Studium Autopilot gibt es als App für iPhone und iPad, kostenlos im App Store (`APP_STORE`) und für alle Wirtschafts-Studiengänge
+der Uni Tübingen (17: drei Bachelor, zehn Master, B.Ed. und M.Ed., Nebenfach BWL oder VWL), nicht nur EcoBA. Das Plugin ruft alle
+dazu auf, auf zwei Wegen, beide mit **Im App Store laden** (öffnet den Link, auf iPhone und iPad im App Store) und **Teilen**:
+
+- **Fenster**, einmal je Gerät von selbst: gerätelokal `eba-zur-app` = `FASSUNG`, gesetzt beim Schließen; eine höhere `FASSUNG`
+  zeigt es überall noch einmal. Es kommt frühestens 5 s nach dem Laden, dann alle 4 s geprüft (`faellig`, rein, getestet), erst
+  wenn der Rundgang auf diesem Gerät gesehen und zu ist, und unter denselben Bedingungen wie er (`ctx.rundgang.zustand`: kein
+  Fenster, keine Einrichtung, die gleich kommt, kein Menü, keine aufgezogene Seitenleiste, kein Hinweis mit Knopf, keine
+  Tastatur). Inhalt: die Studiengänge und nur, was es in Obsidian nicht gibt oder was die App besser kann (`NUR_IN_DER_APP`:
+  schneller, KI-Assistent Claude oder ChatGPT über den Connector der App ohne eigenen Server, der Text der Unterlagen für den
+  Assistenten, Karteikarten mit KI in beide Richtungen, Erinnerungen und Widgets ohne Scriptable, Unterlagen in der Dateien-App,
+  Postfach zum Schreiben und Mensa; was die App genauso kann, steht nicht da; die Zeile auf dem Dashboard nennt es kurz), dass
+  die Karteikarten mit **Aus Obsidian übernehmen** mitkommen (so heißt der Knopf in der App), außerhalb von iPhone und iPad, wie
+  man die App im App Store findet. Noch einmal:
+  Befehl **Zur App wechseln** (Aktion `zur-app`).
+- **Zeile** ```` ```eba-zur-app``` ```` oben auf dem Dashboard, unter dem Update-Hinweis, in der Gestalt des Update-Hinweises
+  (`.eba-uh`, `eba-core.css` Abschnitt 46); **Ausblenden** nimmt sie auf diesem Gerät weg (gerätelokal `eba-zur-app-aus`), dann
+  nimmt der Block keinen Platz ein (Abschnitt 73). Wer sein Dashboard geändert hat, bekommt die neue Seite daneben (Klasse
+  `seite`, [„Update“](update.md)); das Fenster erreicht alle.
+- **Teilen** (`teilen`, rein, getestet): das Teilen-Menü des Geräts (`navigator.share` mit Titel, Satz und Link); Abbrechen tut
+  nichts; fehlt es oder scheitert es, kommen Satz und Link in die Zwischenablage mit dem Hinweis „Link kopiert. …“.
+- **Angaben an die App** (Aktion `angaben-zur-app`, ohne Befehl): Wer aus Obsidian kommt, soll die Einrichtung der App nicht
+  noch einmal durchgehen, und niemand soll dafür nach dem Laden an Obsidian denken müssen. Darum holt die App die Angaben selbst:
+  In ihrer Einrichtung tippt man auf **Von Obsidian umsteigen**, die App öffnet
+  `obsidian://studium-autopilot?aktion=angaben-zur-app`, und die Aktion öffnet sofort wieder die App über ihren Link
+  (`angabenLink`, rein, getestet): `studiumautopilot://einrichtung?von=obsidian&v=1&studiengang=ecoba-po2023` und, wo vorhanden
+  und gültig, `beginn` (Studienbeginn als Semester der App, `WS 2025/26` bzw. `SS 2026`, `semesterName`), `variante`
+  (`economics`, `ba`, `none`, `open`), `vorname` (`name`, höchstens 40 Zeichen) und `zielnote` (mit Komma, `1,7`) aus
+  `System/Einstellungen.md`. Der Uni-Login geht nie mit (weder Name noch Passwort), denn die Aktion kann jede App und jede
+  Webseite auslösen, und iOS gibt den Link der App, die das Schema angemeldet hat. Der Link geht nur auf dem Gerät von Obsidian an
+  die App. Die App prüft
+  jeden Wert selbst, übernimmt die gültigen und fragt dann nur noch, wo die Unterlagen liegen sollen, und den Uni-Login. Ist die
+  App schon eingerichtet, ändert der Link nichts. Startet der Link Obsidian erst, wartet der Kern auf die Skripte
+  ([„Aktionen“](aktionen.md), „Obsidian erst gestartet“). Fenster und Zeile nennen den Knopf der App, damit man ihn erkennt;
+  nötig ist das nicht, er steht in der Einrichtung der App für alle. Ein Link mit eigenem Schema öffnet aus Obsidian auf iOS mit
+  `window.open` wie `shareddocuments://` (`aktionen.js`).
+
 ### PDF-Kasten (`pdfkasten.js`, seit 19.10.2026)
 
 Der Kasten `> [!eba-pdf]- PDF` der Begleitnotizen ist ein Knopf: Ein Tipp auf die Kopfzeile klappt auf oder zu, so oft man will, in Lese-

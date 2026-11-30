@@ -2,6 +2,19 @@
 
 Versionsnummern nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 0.8.6 – Wechsle jetzt zur App
+
+- **Neu:** Studium Autopilot gibt es als App für iPhone und iPad, kostenlos für alle Wirtschafts-Studiengänge in Tübingen:
+  Bachelor, Master, Lehramt und Nebenfach. Oben auf dem Dashboard tippst du auf **Im App Store laden**.
+- **Neu:** In der App fragst du Claude oder ChatGPT ohne eigenen Server, auch zum Text all deiner Unterlagen. Deine Karteikarten
+  kennt die KI dort auch, und sie schickt dir neue Stapel.
+- **Neu:** Dazu ist die App schneller, erinnert dich an Fristen, hat Widgets ohne Scriptable, deine Unterlagen in der Dateien-App
+  und ein Postfach, aus dem du auch schreibst.
+- **Neu:** Du richtest die App nicht neu ein: Tippe dort beim ersten Start auf **Von Obsidian umsteigen**. Sie holt sich
+  Studiengang, Beginn, Variante, Vornamen und Zielnote von hier, und du meldest dich nur noch an.
+- **Neu:** Mit **Teilen** schickst du den Link an deine Freunde aus dem Studium. Deine Karteikarten nimmst du in der App mit
+  **Aus Obsidian übernehmen** mit.
+
 ## 0.8.5 – Hinweise aus Alma im Stundenplan
 
 - **Neu:** Lehrveranstaltungen aus Alma zeigen jetzt Almas Hinweis dazu, etwa auf zusätzliche Tutorien, und mit

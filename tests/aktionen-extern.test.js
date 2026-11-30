@@ -42,6 +42,22 @@ test("c.extern: true nur für einen Link von außen (Protokoll-Handler), false f
   } finally { x.weg(); }
 });
 
+test("Ein Link, der Obsidian erst öffnet, wartet auf das erste Laden der Skripte (die App holt so ihre Angaben)", async () => {
+  const x = K.aufbau({ version: "1.2.3", schluessel: [SCHLUESSEL.oeffentlich], dateien: dateien() });
+  await x.k.onload();
+  try {
+    // Der Handler steht, die Skripte noch nicht: kein „Dieser Knopf geht gerade nicht“, sondern warten
+    x.protokoll({ aktion: "probe" });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.deepEqual(x.k.extern || [], []);
+    assert.deepEqual(x.texte(), []);
+    await x.k.starten();
+    await bis(() => (x.k.extern || []).length === 1, "nach dem Laden ausgeführt");
+    assert.deepEqual(x.k.extern, [true]);
+    assert.deepEqual(x.texte(), []);
+  } finally { x.weg(); }
+});
+
 test("Ein Link nennt nur eigene Aktionen: Namen aus dem Objekt-Prototyp sind keine", async () => {
   const x = K.aufbau({ version: "1.2.3", schluessel: [SCHLUESSEL.oeffentlich], dateien: dateien() });
   await x.start();
