@@ -51,9 +51,22 @@ test("Teilen: Menü des Geräts; abgebrochen tut nichts; ohne Menü oder bei Feh
   assert.equal(await Z.teilen(null), "fehler");
 });
 
-test("Wortlaut: App Store, iPhone und iPad, alle Wirtschafts-Studiengänge mit Bachelor, Master, Lehramt und Nebenfach", () => {
+test("Wo es die App gibt: iPhone, iPad und Mac; Windows und Android bald; der Hinweis im Fenster je Gerät", () => {
+  for (const t of [Z.FUER_ALLE, Z.TEILEN_TEXT]) assert.ok(t.includes("iPhone, iPad und Mac"), t);
+  for (const t of [Z.BALD, Z.TEILEN_TEXT]) assert.ok(t.includes("Windows und Android") && t.includes("bald"), t);
+  assert.equal(Z.geraetHinweis({ isIosApp: true, isMacOS: true, isMobile: true }), "", "iPhone und iPad: die App läuft hier");
+  const mac = Z.geraetHinweis({ isDesktopApp: true, isMacOS: true });
+  assert.ok(mac.includes("Mac") && mac.includes("Apple-Chip") && mac.includes("„Im App Store laden“"), mac);
+  for (const p of [{ isDesktopApp: true, isWin: true }, { isAndroidApp: true, isMobile: true }, { isDesktopApp: true, isLinux: true }, null]) {
+    const h = Z.geraetHinweis(p);
+    assert.ok(h.includes("Windows und Android kommt die App bald") && h.includes("iPhone, iPad und Mac"), JSON.stringify(p));
+  }
+  for (const h of [mac, Z.geraetHinweis(null)]) assert.ok(!h.includes("**"), "reiner Text, kein Markdown");
+});
+
+test("Wortlaut: App Store, alle Wirtschafts-Studiengänge mit Bachelor, Master, Lehramt und Nebenfach", () => {
   assert.match(Z.APP_STORE, /^https:\/\/apps\.apple\.com\/de\/app\/[a-z-]+\/id6833452900$/);
-  for (const w of ["iPhone und iPad", "kostenlos", "alle Wirtschafts-Studiengänge", "Bachelor", "Master", "Lehramt", "Nebenfach"]) {
+  for (const w of ["kostenlos", "alle Wirtschafts-Studiengänge", "Bachelor", "Master", "Lehramt", "Nebenfach"]) {
     assert.ok(Z.TEILEN_TEXT.includes(w), w);
   }
   for (const w of ["Bachelor (EcoBA", "alle zehn Master", "Lehramt (B.Ed., M.Ed.)", "Nebenfach BWL oder VWL"]) assert.ok(Z.STUDIENGAENGE.includes(w), w);

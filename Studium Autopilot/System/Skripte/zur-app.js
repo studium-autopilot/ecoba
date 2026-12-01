@@ -1,5 +1,5 @@
-// Zur App wechseln (seit 0.8.6): ruft dazu auf, zur App Studium Autopilot für iPhone und iPad zu wechseln (kostenlos im App Store,
-// für alle Wirtschafts-Studiengänge der Uni Tübingen, nicht nur EcoBA). Vorgestellt wird nur, was es hier in Obsidian nicht gibt
+// Zur App wechseln (seit 0.8.6): ruft dazu auf, zur App Studium Autopilot für iPhone, iPad und Mac zu wechseln (kostenlos im App
+// Store, für alle Wirtschafts-Studiengänge der Uni Tübingen, nicht nur EcoBA; Windows und Android folgen, seit 0.8.7 gesagt). Vorgestellt wird nur, was es hier in Obsidian nicht gibt
 // (NUR_IN_DER_APP), nicht, was die App genauso kann. Zwei Wege, beide mit **Im App Store laden** und **Teilen**:
 //   - Fenster, einmal je Gerät von selbst (gerätelokal GESEHEN = FASSUNG, app.saveLocalStorage, geht mit keinem Sync mit),
 //     gesetzt, sobald du es schließt; wieder über den Befehl **Zur App wechseln** (Aktion „zur-app“).
@@ -26,7 +26,10 @@ const ERSTER_BLICK = 5000; // ms nach dem Laden frühestens (der Rundgang kommt 
 const WIEDER = 4000; // ms: so oft nachsehen, ob jetzt nichts anderes dran ist
 
 const TITEL = "Wechsle jetzt zur App";
-const FUER_ALLE = "Studium Autopilot gibt es als App für iPhone und iPad, kostenlos und für alle Wirtschafts-Studiengänge der Uni Tübingen.";
+// Seit 01.12.2026 auch auf dem Mac (die iPad-App im Mac App Store, nur Mac mit Apple-Chip); Windows und Android folgen
+const FUER_ALLE = "Studium Autopilot gibt es als App für iPhone, iPad und Mac, kostenlos und für alle Wirtschafts-Studiengänge der Uni "
+  + "Tübingen.";
+const BALD = "Für Windows und Android kommt sie bald.";
 // Die Studiengänge der App (17, Stand 30.11.2026): drei Bachelor, zehn Master, Lehramt, Nebenfach
 const STUDIENGAENGE = "Bachelor (EcoBA, International Economics, International Business Administration), alle zehn Master, "
   + "Lehramt (B.Ed., M.Ed.) und Nebenfach BWL oder VWL";
@@ -46,8 +49,17 @@ const NUR_IN_DER_APP = [
 // Kurz für die Zeile auf dem Dashboard
 const NUR_KURZ = "Jetzt mit KI-Assistent ohne eigenen Server, deinen Unterlagen als Text für die KI, Karteikarten mit KI, Erinnerungen und "
   + "Widgets, schneller als hier.";
-const TEILEN_TEXT = "Studium Autopilot gibt es jetzt als App für iPhone und iPad: kostenlos für alle Wirtschafts-Studiengänge der Uni "
-  + "Tübingen, Bachelor, Master, Lehramt und Nebenfach. Mit KI-Assistent, Karteikarten, Erinnerungen und Widgets.";
+const TEILEN_TEXT = "Studium Autopilot gibt es jetzt als App für iPhone, iPad und Mac: kostenlos für alle Wirtschafts-Studiengänge der "
+  + "Uni Tübingen, Bachelor, Master, Lehramt und Nebenfach. Mit KI-Assistent, Karteikarten, Erinnerungen und Widgets. Für Windows "
+  + "und Android kommt sie bald.";
+// Hinweis im Fenster je Gerät: p = Platform von Obsidian (isMacOS ist auch auf iPhone und iPad wahr) → Satz vor „Beim ersten
+// Start …“ ("" auf iPhone und iPad, wo die App ohnehin läuft; rein, Tests)
+const geraetHinweis = (p) => {
+  const P = p || {};
+  if (P.isIosApp) return "";
+  if (P.isDesktopApp && P.isMacOS) return "Die App läuft auch auf diesem Mac, wenn er einen Apple-Chip hat: Klick auf „Im App Store laden“. ";
+  return "Für Windows und Android kommt die App bald. Bis dahin gibt es sie für iPhone, iPad und Mac: Such dort im App Store nach „Studium Autopilot“. ";
+};
 
 // ---------- Angaben übernehmen: Link in die Einrichtung der App ----------
 // Vertrag mit der App (v=1): studiumautopilot://einrichtung?von=obsidian&v=1&studiengang=…&beginn=…&variante=…&vorname=…
@@ -111,7 +123,7 @@ module.exports = function (ctx) {
   const obs = ctx.obsidian || {};
   const Modal = obs.Modal;
   const P = () => obs.Platform || {};
-  const mitApp = () => !!P().isIosApp; // die App gibt es nur für iPhone und iPad
+  const mitApp = () => !!P().isIosApp; // hier mit Obsidian auf iPhone oder iPad: die Übernahme geht auf diesem Gerät
   let fenster = null; // das offene Fenster
   let an = true; // nach dem Abmelden false
   let uhr = null; // Intervall, solange das Fenster auf diesem Gerät noch nicht gesehen ist
@@ -159,7 +171,7 @@ module.exports = function (ctx) {
       const nur = c.createEl("ul", { cls: "eba-modal-schritte eba-za-nur" });
       for (const [was, wie] of NUR_IN_DER_APP) { const li = nur.createEl("li"); li.createEl("b", { text: was }); li.appendText(wie); }
       const mit = c.createEl("p", { cls: "eba-modal-hinweis" });
-      if (!mitApp()) mit.appendText("Die App gibt es für iPhone und iPad: Such dort im App Store nach „Studium Autopilot“. ");
+      mit.appendText(geraetHinweis(P()));
       mit.appendText("Beim ersten Start tippst du in der App auf ");
       mit.createEl("b", { text: UMSTEIGEN });
       mit.appendText(mitApp() ? ": " + UEBERNAHME_TEXT + " "
@@ -208,7 +220,7 @@ module.exports = function (ctx) {
     if (obs.setIcon) obs.setIcon(sym, "smartphone");
     const t = z.createSpan({ cls: "eba-uh-text eba-za-text" });
     t.createEl("b", { text: TITEL + "." });
-    t.createSpan({ text: FUER_ALLE.replace(/\.$/, ": Bachelor, Master, Lehramt und Nebenfach.") });
+    t.createSpan({ text: FUER_ALLE.replace(/\.$/, ": Bachelor, Master, Lehramt und Nebenfach.") + " " + BALD });
     t.createSpan({ text: NUR_KURZ });
     t.createSpan({ text: "In der App tippst du auf „" + UMSTEIGEN + "“ und richtest nichts neu ein." });
     const k = z.createSpan({ cls: "eba-uh-knoepfe" });
@@ -247,6 +259,9 @@ module.exports.AUS = AUS;
 module.exports.APP_STORE = APP_STORE;
 module.exports.TITEL = TITEL;
 module.exports.TEILEN_TEXT = TEILEN_TEXT;
+module.exports.FUER_ALLE = FUER_ALLE;
+module.exports.BALD = BALD;
+module.exports.geraetHinweis = geraetHinweis;
 module.exports.STUDIENGAENGE = STUDIENGAENGE;
 module.exports.NUR_IN_DER_APP = NUR_IN_DER_APP;
 module.exports.NUR_KURZ = NUR_KURZ;

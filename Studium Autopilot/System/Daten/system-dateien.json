@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "0.8.6",
+ "version": "0.8.7",
  "ordner": "Studium Autopilot",
- "erstellt": "2026-11-30T21:35:40Z",
+ "erstellt": "2026-12-01T16:26:52Z",
  "dateien": [
   {"pfad": ".obsidian/app.json", "klasse": "einstellung", "groesse": 421, "sha256": "20924393fe3278ce1b209b52300419d4866aa6cec0617f6c36cfb2893e59ac82"},
   {"pfad": ".obsidian/bookmarks.json", "klasse": "einstellung", "groesse": 1398, "sha256": "8d31516f6631847992a229df9f106cd943eda86ca791fdf952e4c7228ac1c29e"},
@@ -10,7 +10,7 @@
   {"pfad": ".obsidian/core-plugins.json", "klasse": "einstellung", "groesse": 698, "sha256": "b06ab63f09578efd584bb3d57c57aca6b6052d6861284919ef2f53f579318a14"},
   {"pfad": ".obsidian/hotkeys.json", "klasse": "einstellung", "groesse": 110, "sha256": "33864b03da9bc6edf5a5f669961f2e041ee92b9d87213057ced8c479296aca69"},
   {"pfad": ".obsidian/plugins/studium-autopilot/main.js", "klasse": "system", "groesse": 112311, "sha256": "875686d0dc71ddcf8bd126cd17f09c69d5b1469b40ee8412590bec8cd0d70037"},
-  {"pfad": ".obsidian/plugins/studium-autopilot/manifest.json", "klasse": "system", "groesse": 312, "sha256": "1c5a56afd276dc36be6720d69f945ef1581c6771731a1ce6d4645eabbdce5ccc"},
+  {"pfad": ".obsidian/plugins/studium-autopilot/manifest.json", "klasse": "system", "groesse": 312, "sha256": "401b2e296d99d5efb0227b98445d61e727a25aa3ff62dba2c7c749e06911be31"},
   {"pfad": ".obsidian/snippets/eba-core.css", "klasse": "system", "groesse": 638523, "sha256": "252a27733de6f2f4461bdb0f3554f068fc18c0208b4880e881197a232c36d65e"},
   {"pfad": ".obsidian/snippets/eba-flieder.css", "klasse": "system", "groesse": 6479, "sha256": "cc48715bdb002084adaaf92c0f41b7c9f97a69a74af4f68aa7945b2129316fba"},
   {"pfad": ".obsidian/snippets/eba-klar.css", "klasse": "system", "groesse": 5503, "sha256": "018877ac0e97ff9f80a9739a75c8df22adfaf9b73d1e0b5939a94a560722e206"},
@@ -186,7 +186,7 @@
   {"pfad": "System/Skripte/widget.js", "klasse": "system", "groesse": 59802, "sha256": "0e1456a4df51d6d855806a5c80838dd6075a6c7797eca4fe36f4f35751bf7993"},
   {"pfad": "System/Skripte/woche.js", "klasse": "system", "groesse": 37657, "sha256": "74e5c660b136cc72118159a331f20d4a07043ba49adac060c67b2178d667c1c1"},
   {"pfad": "System/Skripte/zentral.js", "klasse": "system", "groesse": 157030, "sha256": "b49d4caf624fd0e67ffe9bc87ebcd34733ba4b73508a3b2239c5fb49d654fa3b"},
-  {"pfad": "System/Skripte/zur-app.js", "klasse": "system", "groesse": 15351, "sha256": "349eb62624fe72d503809c77e8f044d92dd9abd24fdfb20da2a2fc947e31949d"},
+  {"pfad": "System/Skripte/zur-app.js", "klasse": "system", "groesse": 16321, "sha256": "51ff313daab2ab796008fa05b7e7e4fe0cc18f8172b486059830723c2796bd77"},
   {"pfad": "System/Skripte/zusammenfassung.js", "klasse": "system", "groesse": 27660, "sha256": "f3db16c083701f4d80836ee53a5017c79159e6e4b8a1f2a5b29ff531fca1a124"}
  ],
  "weitere": [

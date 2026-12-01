@@ -495,9 +495,11 @@ Settings have moved here arrow“). Je Schritt liegt ein Ring um den echten Knop
 
 ### Zur App wechseln (`zur-app.js`, seit 0.8.6)
 
-Studium Autopilot gibt es als App für iPhone und iPad, kostenlos im App Store (`APP_STORE`) und für alle Wirtschafts-Studiengänge
-der Uni Tübingen (17: drei Bachelor, zehn Master, B.Ed. und M.Ed., Nebenfach BWL oder VWL), nicht nur EcoBA. Das Plugin ruft alle
-dazu auf, auf zwei Wegen, beide mit **Im App Store laden** (öffnet den Link, auf iPhone und iPad im App Store) und **Teilen**:
+Studium Autopilot gibt es als App für iPhone, iPad und Mac (seit 01.12.2026; die iPad-App im Mac App Store, nur Mac mit
+Apple-Chip), kostenlos im App Store (`APP_STORE`) und für alle Wirtschafts-Studiengänge der Uni Tübingen (17: drei Bachelor, zehn
+Master, B.Ed. und M.Ed., Nebenfach BWL oder VWL), nicht nur EcoBA. Für Windows und Android kommt sie bald; das sagen seit 0.8.7
+Fenster, Zeile und Teilen-Text (`BALD`). Das Plugin ruft alle dazu auf, auf zwei Wegen, beide mit **Im App Store laden** (öffnet
+den Link, auf iPhone, iPad und Mac im App Store) und **Teilen**:
 
 - **Fenster**, einmal je Gerät von selbst: gerätelokal `eba-zur-app` = `FASSUNG`, gesetzt beim Schließen; eine höhere `FASSUNG`
   zeigt es überall noch einmal. Es kommt frühestens 5 s nach dem Laden, dann alle 4 s geprüft (`faellig`, rein, getestet), erst
@@ -507,8 +509,10 @@ dazu auf, auf zwei Wegen, beide mit **Im App Store laden** (öffnet den Link, au
   schneller, KI-Assistent Claude oder ChatGPT über den Connector der App ohne eigenen Server, der Text der Unterlagen für den
   Assistenten, Karteikarten mit KI in beide Richtungen, Erinnerungen und Widgets ohne Scriptable, Unterlagen in der Dateien-App,
   Postfach zum Schreiben und Mensa; was die App genauso kann, steht nicht da; die Zeile auf dem Dashboard nennt es kurz), dass
-  die Karteikarten mit **Aus Obsidian übernehmen** mitkommen (so heißt der Knopf in der App), außerhalb von iPhone und iPad, wie
-  man die App im App Store findet. Noch einmal:
+  die Karteikarten mit **Aus Obsidian übernehmen** mitkommen (so heißt der Knopf in der App) und außerhalb von iPhone und iPad ein
+  Satz je Gerät (`geraetHinweis`, rein, getestet; `Platform.isMacOS` ist auch auf iPhone und iPad wahr, darum zählt der Mac nur
+  mit `isDesktopApp`): am Mac, dass die App dort mit Apple-Chip läuft; unter Windows, Android und Linux, dass sie bald kommt und
+  wo man sie bis dahin findet. Noch einmal:
   Befehl **Zur App wechseln** (Aktion `zur-app`).
 - **Zeile** ```` ```eba-zur-app``` ```` oben auf dem Dashboard, unter dem Update-Hinweis, in der Gestalt des Update-Hinweises
   (`.eba-uh`, `eba-core.css` Abschnitt 46); **Ausblenden** nimmt sie auf diesem Gerät weg (gerätelokal `eba-zur-app-aus`), dann

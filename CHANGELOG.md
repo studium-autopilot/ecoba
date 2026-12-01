@@ -2,6 +2,11 @@
 
 Versionsnummern nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 0.8.7 – Die App jetzt auch am Mac
+
+- **Neu:** Die App Studium Autopilot gibt es jetzt auch für den Mac, nicht nur für iPhone und iPad. Für Windows und Android kommt
+  sie bald.
+
 ## 0.8.6 – Wechsle jetzt zur App
 
 - **Neu:** Studium Autopilot gibt es als App für iPhone und iPad, kostenlos für alle Wirtschafts-Studiengänge in Tübingen:
